@@ -1,0 +1,84 @@
+@model IEnumerable<GesEmpAspNet.Models.Departement>
+
+@{
+    ViewData["Title"] = "Liste des Departements";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Liste des Departements</h2>
+
+    <div class="d-flex justify-content-between mb-3">
+        <form asp-action="Index" method="get" class="d-flex w-50">
+            <input type="text" name="search" class="form-control" placeholder="Rechercher un compte..." />
+            <button type="submit" class="btn btn-primary ms-2">
+                <i class="bi bi-search"></i> Rechercher
+            </button>
+        </form>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Créer
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Date de Création</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+
+                    <td>
+                        <span class="badge bg-info text-dark">
+                            @item.Statut
+                        </span>
+                    </td>
+
+                    <td>
+                        <a asp-controller="Employe"
+                           asp-action="Index"
+                           asp-route-departementId="@item.Id"
+                           class="btn btn-info btn-sm text-white">
+
+                            <i class="bi bi-people"></i> Employés
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <!-- Pagination -->
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item">
+                <a class="page-link" href="#">Précédent</a>
+            </li>
+
+            <li class="page-item active">
+                <span class="page-link">1</span>
+            </li>
+
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+
+            <li class="page-item">
+                <a class="page-link" href="#">Suivant</a>
+            </li>
+
+        </ul>
+    </nav>
+
+</div>
